@@ -1,20 +1,12 @@
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
-    public float moveSpeed;
-    private float speedX = 0f;
-    private float speedY = 0f;
+    public float moveSpeed = 5f;
     public Rigidbody2D rb;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-
-    }
-
-    // Update is called once per frame
     void Update()
     {
         Movement();
@@ -22,35 +14,30 @@ public class PlayerMovement : MonoBehaviour
 
     void Movement()
     {
+        float speedX = 0f;
+        float speedY = 0f;
 
         // Horizontal Movement
         if (Keyboard.current.aKey.isPressed)
         {
-            speedX = -moveSpeed;
+            speedX = -1f;
         }
         else if (Keyboard.current.dKey.isPressed)
         {
-            speedX = moveSpeed;
-        }
-        else
-        {
-            speedX = 0;
+            speedX = 1f;
         }
 
         // Vertical Movement
         if (Keyboard.current.wKey.isPressed)
         {
-            speedY = moveSpeed;
+            speedY = 1f;
         }
         else if (Keyboard.current.sKey.isPressed)
         {
-            speedY = -moveSpeed;
-        }
-        else
-        {
-            speedY = 0;
+            speedY = -1f;
         }
 
-        rb.linearVelocity = new Vector2(speedX, speedY);
+        Vector2 movement = new Vector2(speedX, speedY).normalized;
+        rb.linearVelocity = movement * moveSpeed;
     }
 }
