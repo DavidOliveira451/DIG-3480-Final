@@ -4,6 +4,8 @@ using System.Collections;
 public class SpawnEnemy : MonoBehaviour
 {
     public GameObject enemyPrefab;
+    public float spawnInterval = 3f;
+    public float initialDelay = 0f;
     public float spawnRangeX;
     public float spawnRangeY;
     public float spawnTime = 3f;
@@ -17,12 +19,13 @@ public class SpawnEnemy : MonoBehaviour
 
     IEnumerator SpawnEnemyNow()
     {
+        yield return new WaitForSeconds(initialDelay);
         while(true)
         {
             if(isSpawning == true)
             {
                 Spawn();
-                yield return new WaitForSeconds(spawnTime);
+                yield return new WaitForSeconds(spawnInterval);
             }
             else
             {
