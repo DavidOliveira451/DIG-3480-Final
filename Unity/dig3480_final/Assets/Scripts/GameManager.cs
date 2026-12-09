@@ -1,43 +1,35 @@
-using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
-    public PlayerHealth playerHealth;
+    public GameObject gameOverPanel;
     public GameObject player;
-    public GameObject gameOverUI;
 
-    public GameObject tryHaderUI;
+    private bool gameEnded = false;
 
-    private bool isGameOver = false;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        Time.timeScale = 1f;
+        gameOverPanel.SetActive(false);
     }
 
-    // Update is called once per frame
-    void Update()
+    public void GameOver()
     {
-        GameEnd();
+        if (gameEnded) return;
+
+        gameEnded = true;
+        gameOverPanel.SetActive(true);
+
+        player.GetComponent<PlayerMovement>().enabled = false;
+        player.GetComponent<PlayerShooting>().enabled = false;
+
+        Time.timeScale = 0f;
     }
 
-    void GameEnd()
+    public void Restart()
     {
-        if (playerHealth.health <= 0 && isGameOver == false)
-        {
-            isGameOver = true;
-            StartCoroutine(BeforeEnd());
-        }
-    }
-
-    IEnumerator BeforeEnd()
-    {
-        playerHealth.healthText.text = "Health: 0";
-        player.SetActive(false);
-        tryHaderUI.SetActive(true);
-        yield return new WaitForSeconds(3f);
-        tryHaderUI.SetActive(false);
-        gameOverUI.SetActive(true);
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }

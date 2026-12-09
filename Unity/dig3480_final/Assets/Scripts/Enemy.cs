@@ -3,30 +3,37 @@ using UnityEngine;
 public class Enemy : MonoBehaviour
 {
     public int enemyHealth = 10;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        Death();
-    }
+    public int damage = 10;
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("Sword"))
+        if (other.CompareTag("Missile"))
         {
             enemyHealth -= 10;
-        }
-    }
+            Destroy(other.gameObject);
 
-    void Death()
-    {
-        if (enemyHealth <= 0)
+            if (enemyHealth <= 0)
+            {
+                ScoreManager scoreManager = FindFirstObjectByType<ScoreManager>();
+
+                if (scoreManager != null)
+                {
+                    scoreManager.AddScore(10);
+                }
+
+                Destroy(gameObject);
+            }
+        }
+
+        if (other.CompareTag("Player"))
         {
+            PlayerHealth playerHealth = other.GetComponent<PlayerHealth>();
+
+            if (playerHealth != null)
+            {
+                playerHealth.TakeDamage(damage);
+            }
+
             Destroy(gameObject);
         }
     }

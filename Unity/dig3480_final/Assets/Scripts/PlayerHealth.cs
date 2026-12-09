@@ -5,15 +5,40 @@ public class PlayerHealth : MonoBehaviour
 {
     public int health = 100;
     public TMP_Text healthText;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public GameManager gameManager;
+
     void Start()
     {
-        healthText.text = "Health: " + health;
+        UpdateHealthText();
     }
 
-    // Update is called once per frame
     void Update()
     {
-        healthText.text = "Health: " + health;
+        UpdateHealthText();
+    }
+
+    public void TakeDamage(int damage)
+    {
+        health -= damage;
+
+        if (health < 0)
+        {
+            health = 0;
+        }
+
+        UpdateHealthText();
+
+        if (health <= 0)
+        {
+            gameManager.GameOver();
+        }
+    }
+
+    void UpdateHealthText()
+    {
+        if (healthText != null)
+        {
+            healthText.text = "Health: " + health;
+        }
     }
 }
