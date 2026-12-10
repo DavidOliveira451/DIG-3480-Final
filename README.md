@@ -1,3 +1,3 @@
 # DIG-3480-Final
 
-This is where the project folder of our game will be hosted
+This is an unused branch meant to host our project folder
