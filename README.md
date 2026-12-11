@@ -9,3 +9,5 @@ Modifications: Major Mod - Enemies chase and attack the player + Have different 
 Challenges: A bit of miscommunication and mishandling of the repo (by me) led Ian to essentially make a new project instead of using the one I had already made, with a map and GameObjects laid out in the hierarchy. Due to this, Ian has contributed more significantly to the current version of the game than I have.
 
 I don't imagine we'll continue working on this assignment after the due date has passed.
+
+YouTube Video Link: https://youtu.be/9Zm48hySfF0
